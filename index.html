@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lunox Interiors</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+    body { background: #f5f5f5; overflow-x: hidden; }
+
+    /* ================= HEADER ================= */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: rgba(255,255,255,0.97);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10%;
+      z-index: 200;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    header img {
+      height: 45px;
+    }
+
+    nav a {
+      margin-left: 28px;
+      text-decoration: none;
+      color: #222;
+      font-weight: 600;
+      font-size: 15px;
+      transition: .3s;
+    }
+
+    nav a:hover { color: #d92332; }
+
+    /* Push hero down */
+    .hero { padding-top: 140px; }
+
+    /* ================= Splash Screen ================= */
+    #splash {
+      position: fixed; width: 100%; height: 100%; background: white;
+      display: flex; justify-content: center; align-items: center;
+      transition: opacity .8s ease; z-index: 300;
+    }
+    #splash img { width: 170px; animation: fadeIn 1.3s ease; }
+    @keyframes fadeIn { from {opacity:0; transform:scale(.9);} to {opacity:1; transform:scale(1);} }
+
+    /* ================= Hero Section ================= */
+    .hero {
+      width: 100%; height: 100vh; display: flex; align-items: center;
+      padding: 80px 10%; position: relative; opacity: 0; transition: opacity 1s ease;
+      background: radial-gradient(circle at top left, #fafafa, #e6e6e6);
+    }
+
+    .hero-text { max-width: 500px; z-index: 3; }
+    .hero-text h1 { font-size: 44px; font-weight: 800; color: #222; line-height: 1.2; margin-bottom: 20px; }
+    .hero-text p { font-size: 18px; color: #555; margin-bottom: 30px; line-height: 1.6; }
+
+    /* ================= Buttons ================= */
+    .button-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: nowrap;
+      margin-top: 10px;
+    }
+
+    @media(max-width:600px){
+      .button-group { flex-wrap: wrap; justify-content: center; }
+    }
+
+    .btn-primary, .btn-outline {
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-size: 17px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 150px;
+      height: 54px;
+      transition: .25s ease;
+    }
+
+    .btn-primary {
+      background: #d92332; color: #fff; border: 2px solid #d92332;
+    }
+    .btn-primary:hover { background:#b71d29; border-color:#b71d29; transform:translateY(-3px); }
+
+    .btn-outline {
+      border: 2px solid #d92332;
+      color: #d92332;
+      background: white;
+    }
+    .btn-outline:hover { background:#d92332; color:white; transform:translateY(-3px); }
+
+    /* ================= Phone ================= */
+    .phone {
+      position: absolute;
+      left: 63%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+    .phone img {
+      width: 500px;
+      border-radius: 32px;
+      filter: drop-shadow(0 12px 40px rgba(0,0,0,.25));
+    }
+
+    /* ================= Bubbles ================= */
+    .bubble {
+      position: absolute;
+      width: 110px; height: 110px;
+      background:white;
+      border-radius: 50%;
+      display:flex; align-items:center; justify-content:center;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,.15));
+      animation: float 4s infinite ease-in-out;
+      cursor: pointer; transition: .3s;
+      z-index: 4;
+    }
+    .bubble:hover { transform: scale(1.12); }
+
+    .bubble img { width: 55px; }
+
+    @keyframes float {
+      0%{ transform:translateY(0); }
+      50%{ transform:translateY(-12px); }
+      100%{ transform:translateY(0); }
+    }
+
+    #bubble-top    { top: calc(50% - 320px); left: 61%; transform: translate(-50%, -50%); }
+    #bubble-bottom { top: calc(42% + 320px); left: 61%; transform: translate(-50%, -50%); }
+    #bubble-right  { top: 45%; left: calc(63% + 320px); transform: translate(-50%, -50%); }
+    #bubble-left   { top: 45%; left: calc(57% - 320px); transform: translate(-50%, -50%); }
+
+    @media(max-width:1000px){
+      .bubble{ display:none; }
+      .phone img{ width:300px; }
+      .hero{ flex-direction:column; text-align:center; }
+    }
+
+    /* ================= Footer ================= */
+    footer {
+      background: #111;
+      color: #aaa;
+      text-align: center;
+      padding: 25px 10%;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+    footer span { color:#fff; font-weight:600; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <img src="logo.jpg" alt="Lunox Logo">
+
+    <nav>
+      <a href="https://lunoxbh.com/about-lunox.html">About Us</a>
+      <a href="https://maps.app.goo.gl/uCYodE3MnsH6oWeN6" target="_blank">Location</a>
+    </nav>
+  </header>
+
+  <!-- Splash -->
+  <div id="splash">
+    <img src="logo.jpg">
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="main">
+
+    <div class="hero-text">
+      <h1>Premium Kitchens,<br> Wardrobes,<br> Windows & Doors</h1>
+
+      <p>
+        Transform your home with elegant, modern and fully customized craftsmanship.  
+        Built with precision, designed for luxury, and made to last.
+      </p>
+
+      <div class="button-group">
+        <a href="https://wa.me/97333326463" class="btn-primary">WhatsApp</a>
+        <a href="https://www.instagram.com/lunox.kitchen" class="btn-outline">Instagram</a>
+        <a href="https://lunoxbh.com/index.html" class="btn-outline">Website</a>
+      </div>
+    </div>
+
+    <div class="phone">
+      <img src="phone.jpg">
+    </div>
+
+    <a href="https://lunoxbh.com/kitchen.html" class="bubble" id="bubble-top">
+      <img src="kitchen-icon.png">
+    </a>
+
+    <a href="https://lunoxbh.com/wardrobes.html" class="bubble" id="bubble-bottom">
+      <img src="wardrobe-icon.png">
+    </a>
+
+    <a href="https://lunoxbh.com/windows.html" class="bubble" id="bubble-right">
+      <img src="window-icon.png">
+    </a>
+
+    <a href="https://lunoxbh.com/doors.html" class="bubble" id="bubble-left">
+      <img src="door-icon.png">
+    </a>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © <span>Lunox Interiors</span> — All Rights Reserved
+  </footer>
+
+  <script>
+    window.onload = () => {
+      setTimeout(() => {
+        document.getElementById("splash").style.opacity = "0";
+        document.getElementById("main").style.opacity = "1";
+        setTimeout(() => document.getElementById("splash").style.display="none", 600);
+      }, 800);
+    };
+  </script>
+
+</body>
+</html>
